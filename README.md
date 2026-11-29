@@ -25,7 +25,7 @@ Exactly one environment stack is required. Addons are optional and parallel — 
 
 ## Install
 
-Published on [GitHub Packages](https://github.com/mengtaoxin/oxc-config/pkgs/npm/oxc-config). Add to `.npmrc`:
+Published on [GitHub Packages](https://github.com/users/mengtaoxin/packages/npm/package/oxc-config). Add to `.npmrc`:
 
 ```
 @mengtaoxin:registry=https://npm.pkg.github.com

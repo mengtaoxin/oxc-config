@@ -52,7 +52,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mengtaoxin/oxc-config.git"
+    "url": "git+https://github.com/smtsh/oxc-config.git"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
