@@ -1,4 +1,4 @@
-# @mengtaoxin/oxc-config
+# @smtsh/oxc-config
 
 Shared [Oxlint](https://oxc.rs/docs/guide/usage/linter.html), [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html), and [lychee](https://lychee.cli.rs/) configs.
 
@@ -16,19 +16,19 @@ Exactly one environment stack is required. Addons are optional and parallel — 
 
 | Import | Use for |
 | --- | --- |
-| `@mengtaoxin/oxc-config` → `stack` | Preferred: `extends: stack("nodejs", "fastify")` |
-| `@mengtaoxin/oxc-config/react` | Legacy single preset (same as `stack("react")`) |
-| `@mengtaoxin/oxc-config/node` | Legacy single preset (same as `stack("nodejs")`) |
-| `@mengtaoxin/oxc-config/fastify` | Fastify addon only (prefer via `stack`) |
-| `@mengtaoxin/oxc-config/fmt` | Shared formatter options |
-| `@mengtaoxin/oxc-config/lychee.toml` | Shared lychee config (local Markdown links, offline) |
+| `@smtsh/oxc-config` → `stack` | Preferred: `extends: stack("nodejs", "fastify")` |
+| `@smtsh/oxc-config/react` | Legacy single preset (same as `stack("react")`) |
+| `@smtsh/oxc-config/node` | Legacy single preset (same as `stack("nodejs")`) |
+| `@smtsh/oxc-config/fastify` | Fastify addon only (prefer via `stack`) |
+| `@smtsh/oxc-config/fmt` | Shared formatter options |
+| `@smtsh/oxc-config/lychee.toml` | Shared lychee config (local Markdown links, offline) |
 
 ## Install
 
-Published on [GitHub Packages](https://github.com/users/mengtaoxin/packages/npm/package/oxc-config). Add to `.npmrc`:
+Published on [GitHub Packages](https://github.com/orgs/smtsh/packages/npm/package/oxc-config). Add to `.npmrc`:
 
 ```
-@mengtaoxin:registry=https://npm.pkg.github.com
+@smtsh:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
@@ -37,7 +37,7 @@ Then:
 ```json
 {
   "devDependencies": {
-    "@mengtaoxin/oxc-config": "^0.12.1",
+    "@smtsh/oxc-config": "^0.12.2",
     "oxlint": "^1.85.0",
     "oxlint-tsgolint": "^7.0.2001",
     "oxfmt": "^0.70.0"
@@ -50,7 +50,7 @@ Local sibling repo (optional while iterating):
 ```json
 {
   "devDependencies": {
-    "@mengtaoxin/oxc-config": "file:../oxc-config"
+    "@smtsh/oxc-config": "file:../oxc-config"
   }
 }
 ```
@@ -61,7 +61,7 @@ Local sibling repo (optional while iterating):
 
 ```ts
 import { defineConfig } from "oxlint";
-import { stack } from "@mengtaoxin/oxc-config";
+import { stack } from "@smtsh/oxc-config";
 
 export default defineConfig({
   // Same result as stack("fastify", "nodejs") — order does not matter.
@@ -76,7 +76,7 @@ React app without addons:
 
 ```ts
 import { defineConfig } from "oxlint";
-import { stack } from "@mengtaoxin/oxc-config";
+import { stack } from "@smtsh/oxc-config";
 
 export default defineConfig({
   extends: stack("react"),
@@ -89,7 +89,7 @@ export default defineConfig({
 
 ```ts
 import { defineConfig } from "oxfmt";
-import fmt from "@mengtaoxin/oxc-config/fmt";
+import fmt from "@smtsh/oxc-config/fmt";
 
 export default defineConfig({
   ...fmt,
@@ -106,15 +106,15 @@ export default defineConfig({
 Shared defaults: `offline = true` (local / relative file links only; http/https skipped for now), Markdown extensions, and common `exclude_path` patterns.
 
 ```bash
-# After installing @mengtaoxin/oxc-config as a devDependency:
-lychee --config ./node_modules/@mengtaoxin/oxc-config/lychee.toml '**/*.md'
+# After installing @smtsh/oxc-config as a devDependency:
+lychee --config ./node_modules/@smtsh/oxc-config/lychee.toml '**/*.md'
 ```
 
 Project-only path excludes: pass extra `--exclude-path` on the CLI (shared config stays untouched):
 
 ```bash
 lychee \
-  --config ./node_modules/@mengtaoxin/oxc-config/lychee.toml \
+  --config ./node_modules/@smtsh/oxc-config/lychee.toml \
   --exclude-path '(^|/)docs/generated/' \
   '**/*.md'
 ```
@@ -203,9 +203,13 @@ Brought `./react` up to the same recommended + type-aware bar as `./node` in 0.5
 
 ### 0.8.0
 
-- Added `stack(...names)` from `@mengtaoxin/oxc-config`. Stacks are parallel facts with package-defined weights; argument order does not change the result.
+- Added `stack(...names)` from `@smtsh/oxc-config`. Stacks are parallel facts with package-defined weights; argument order does not change the result.
 - Added `fastify` addon (disables `oxc/no-async-endpoint-handlers`).
 - `./node`, `./react`, and `./fmt` remain available for existing imports.
+
+### 0.12.2
+
+- Renames the package from `@mengtaoxin/oxc-config` to `@smtsh/oxc-config`. Install from the smtsh org on GitHub Packages (`@smtsh:registry=https://npm.pkg.github.com`). No preset or config changes.
 
 ### 0.12.1
 
@@ -213,7 +217,7 @@ Brought `./react` up to the same recommended + type-aware bar as `./node` in 0.5
 
 ### 0.12.0
 
-- Adds shared `lychee.toml` (exported as `@mengtaoxin/oxc-config/lychee.toml`) for offline Markdown local-link checks. Install lychee on the host and pass `--config` to the package file; this package does not ship lychee itself.
+- Adds shared `lychee.toml` (exported as `@smtsh/oxc-config/lychee.toml`) for offline Markdown local-link checks. Install lychee on the host and pass `--config` to the package file; this package does not ship lychee itself.
 
 ### 0.11.0
 
